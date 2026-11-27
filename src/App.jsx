@@ -3,7 +3,7 @@ import { CarritoProvider } from "./context/CarritoContext";
 import { AuthProvider } from "./context/AuthContext";
 import Admin from "./components/admin/Admin";
 import Layout from "./components/layouts/Layout";
-import Inicio from "./components/home/Inicio";
+import Inicio from "./components/home/inicio";
 import ItemListContainer from "./components/products/itemListContainer";
 import ItemDetailContainer from "./components/details/ItemDetailContainer";
 import Contacto from "./components/contact/Contacto";
