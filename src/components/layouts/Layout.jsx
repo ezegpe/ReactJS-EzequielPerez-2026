@@ -1,5 +1,5 @@
 import Header from "./Header";
-import Nav from "./Nav";
+import Nav from "./nav";
 import Footer from "./Footer";
 import styles from "./layouts.module.css";
 

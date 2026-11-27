@@ -8,7 +8,7 @@ import {
   doc,
 } from "firebase/firestore";
 import { db } from "../../firebase/config";
-import styles from "./Admin.module.css";
+import styles from "./admin.module.css";
 
 function Admin() {
   const [productos, setProductos] = useState([]);
