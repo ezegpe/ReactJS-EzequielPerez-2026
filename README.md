@@ -1,16 +1,22 @@
-# React + Vite
+# Tech Class - E-commerce React JS
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Proyecto final desarrollado con **React + Vite**, **React Router**, **Context API** y **Firebase** (Authentication y Firestore Database) para el curso de React JS (Talento Tech - 2026 2C).
 
-Currently, two official plugins are available:
+## Funcionalidades principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Catálogo dinámico desde Firestore**: visualización de productos, vista de detalle individual (`/detalle/:id`), búsqueda en tiempo real por nombre y paginación.
+- **Carrito de compras global (`CarritoContext`)**: agregar productos, incrementar/decrementar cantidades, eliminar ítems, vaciar carrito, cálculo automático de totales y persistencia en `localStorage`.
+- **Autenticación y rutas protegidas (`AuthContext`)**: registro e inicio de sesión con Firebase Authentication, con rutas protegidas para el carrito y el panel de administración.
+- **Panel de Administración (CRUD en Firestore)**: creación, edición y eliminación de productos con validaciones y confirmación previa.
 
-## React Compiler
+## Credenciales de acceso al Dashboard (Admin)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Usuario:** `admin@gmail.com`
+- **Contraseña:** `admin123`
 
-## Expanding the Oxlint configuration
+## Instalación y ejecución local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```

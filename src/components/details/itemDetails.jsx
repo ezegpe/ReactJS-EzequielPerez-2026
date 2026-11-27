@@ -1,6 +1,9 @@
-import styles from "./ItemDetails.module.css";
+import { useCarrito } from "../../context/CarritoContext";
+import styles from "./itemDetails.module.css";
 
 function ItemDetail({ producto }) {
+  const { agregarAlCarrito } = useCarrito();
+
   if (!producto)
     return <p style={{ textAlign: "center" }}>Cargando detalle...</p>;
 
@@ -18,6 +21,16 @@ function ItemDetail({ producto }) {
       <p>
         <strong>Descripción:</strong> {producto.descripcion}
       </p>
+      <button
+        onClick={() => agregarAlCarrito(producto)}
+        style={{
+          marginTop: "12px",
+          padding: "10px 20px",
+          cursor: "pointer",
+        }}
+      >
+        Agregar al carrito
+      </button>
     </div>
   );
 }

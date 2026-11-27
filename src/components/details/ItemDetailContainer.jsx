@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../../firebase/config";
 import ItemDetail from "./itemDetails";
 
 function ItemDetailContainer() {
@@ -7,13 +9,19 @@ function ItemDetailContainer() {
   const { id } = useParams();
 
   useEffect(() => {
-    fetch("/datos/productos.json")
-      .then((res) => res.json())
-      .then((data) => {
-        const encontrado = data.find((prod) => prod.id.toString() === id);
-        setProducto(encontrado);
-      })
-      .catch((error) => console.error("Error al cargar el detalle:", error));
+    const obtenerProducto = async () => {
+      try {
+        const docRef = doc(db, "productos", id);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          setProducto({ id: docSnap.id, ...docSnap.data() });
+        }
+      } catch (error) {
+        console.error("Error al cargar el detalle:", error);
+      }
+    };
+
+    obtenerProducto();
   }, [id]);
 
   return (
